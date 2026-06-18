@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installation — Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .docs-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; padding-top: 6rem; min-height: 100vh; }
+    .docs-sidebar { position: sticky; top: 80px; align-self: start; padding: 1.5rem 0; }
+    .docs-sidebar h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-dim); margin-bottom: 0.75rem; padding-left: 1rem; }
+    .docs-sidebar ul { list-style: none; margin-bottom: 1.5rem; }
+    .docs-sidebar a { display: block; padding: 0.4rem 1rem; color: var(--color-text-muted); font-size: 0.875rem; border-radius: var(--radius-sm); transition: all 0.15s; }
+    .docs-sidebar a:hover, .docs-sidebar a.active { color: var(--color-primary-light); background: rgba(6, 182, 212, 0.06); }
+    .docs-content { max-width: 750px; padding-bottom: 4rem; }
+    .docs-content h1 { font-size: 2.25rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    .docs-content h2 { font-size: 1.5rem; font-weight: 600; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-border); }
+    .docs-content h3 { font-size: 1.15rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+    .docs-content p, .docs-content li { color: var(--color-text-muted); line-height: 1.75; }
+    .docs-content code { font-family: var(--font-mono); font-size: 0.85em; background: var(--color-bg-card); padding: 0.15em 0.4em; border-radius: 4px; color: var(--color-primary-light); }
+    .docs-content pre { background: #0d1117; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.25rem; overflow-x: auto; margin: 1.5rem 0; }
+    .docs-content pre code { background: none; padding: 0; color: #e6edf3; font-size: 0.85rem; line-height: 1.6; }
+    .docs-content ul { padding-left: 1.5rem; margin: 1rem 0; }
+    .docs-content ul li { margin-bottom: 0.5rem; }
+    .docs-breadcrumb { font-size: 0.85rem; color: var(--color-text-dim); margin-bottom: 1.5rem; }
+    .docs-breadcrumb a { color: var(--color-text-muted); }
+    .docs-nav-links { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+    .docs-nav-links a { font-weight: 500; }
+    @media (max-width: 768px) { .docs-layout { grid-template-columns: 1fr; } .docs-sidebar { display: none; } }
+    .info-box { background: rgba(6,182,212,0.08); border: 1px solid rgba(6,182,212,0.2); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; }
+    .info-box p { margin: 0; font-size: 0.9rem; }
+    .info-box strong { color: var(--color-primary-light); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">
+        <span class="brand-icon">N</span>
+        Nexus
+      </a>
+      <ul class="navbar-links">
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/docs/">Docs</a></li>
+        <li><a href="https://github.com/nexus-agent/nexus">GitHub</a></li>
+      </ul>
+      <div>
+        <a href="/docs/quickstart" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container docs-layout">
+    <aside class="docs-sidebar">
+      <h3>Getting Started</h3>
+      <ul>
+        <li><a href="/docs/">Overview</a></li>
+        <li><a href="/docs/installation" class="active">Installation</a></li>
+        <li><a href="/docs/quickstart">Quickstart</a></li>
+      </ul>
+      <h3>Core Concepts</h3>
+      <ul>
+        <li><a href="/docs/core-concepts">Agents · Tools · Memory · Models</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="/docs/api-reference">API Reference</a></li>
+        <li><a href="/docs/examples">Examples</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="docs-breadcrumb"><a href="/">Home</a> / <a href="/docs/">Docs</a> / Installation</div>
+
+      <h1>Installation</h1>
+
+      <h2>Prerequisites</h2>
+      <ul>
+        <li>Python 3.10 or higher</li>
+        <li>pip (Python package manager)</li>
+        <li>(Optional) <a href="https://ollama.ai" target="_blank" rel="noopener">Ollama</a> for local LLM support</li>
+      </ul>
+
+      <h2>Install from PyPI</h2>
+      <p>The recommended way to install Nexus is via pip:</p>
+      <pre><code>pip install nexus-agent</code></pre>
+
+      <p>To install with optional dependencies for specific LLM providers:</p>
+      <pre><code><span class="code-comment"># OpenAI support</span>
+pip install nexus-agent[openai]
+
+<span class="code-comment"># Anthropic support</span>
+pip install nexus-agent[anthropic]
+
+<span class="code-comment"># All providers (Ollama, OpenAI, Anthropic)</span>
+pip install nexus-agent[all]</code></pre>
+
+      <div class="info-box">
+        <strong>💡 Tip:</strong> Start with <code>pip install nexus-agent</code> — Ollama support is included by default. Add provider extras only when you need them.
+      </div>
+
+      <h2>Install from Source</h2>
+      <pre><code>git clone https://github.com/nexus-agent/nexus.git
+cd nexus
+pip install -e .[all]</code></pre>
+
+      <h2>Verify Installation</h2>
+      <pre><code>python -c "<span class="code-keyword">import</span> nexus; print(nexus.__version__)"</code></pre>
+      <p>You should see a version number (e.g., <code>0.1.0</code>).</p>
+
+      <h2>Setting Up Ollama (for local models)</h2>
+      <ol>
+        <li>Download and install Ollama from <a href="https://ollama.ai" target="_blank" rel="noopener">ollama.ai</a></li>
+        <li>Pull a model: <code>ollama pull mistral</code></li>
+        <li>Ensure Ollama is running (<code>ollama serve</code>)</li>
+        <li>Nexus will auto-detect Ollama at <code>http://localhost:11434</code></li>
+      </ol>
+
+      <h2>Environment Variables</h2>
+      <table style="width:100%; border-collapse: collapse; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; margin: 1.5rem 0;">
+        <thead>
+          <tr style="background: var(--color-bg-alt);">
+            <th style="padding: 0.75rem 1rem; text-align: left; font-size: 0.85rem;">Variable</th>
+            <th style="padding: 0.75rem 1rem; text-align: left; font-size: 0.85rem;">Required</th>
+            <th style="padding: 0.75rem 1rem; text-align: left; font-size: 0.85rem;">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border);"><code>OPENAI_API_KEY</code></td>
+            <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border);">For OpenAI models</td>
+            <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border);">Your OpenAI API key</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border);"><code>ANTHROPIC_API_KEY</code></td>
+            <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border);">For Anthropic models</td>
+            <td style="padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-border);">Your Anthropic API key</td>
+          </tr>
+          <tr>
+            <td style="padding: 0.75rem 1rem;"><code>OLLAMA_HOST</code></td>
+            <td style="padding: 0.75rem 1rem;">Optional</td>
+            <td style="padding: 0.75rem 1rem;">Ollama server URL (default: <code>http://localhost:11434</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="docs-nav-links">
+        <a href="/docs/">← Overview</a>
+        <a href="/docs/quickstart">Quickstart →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Nexus — MIT License.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

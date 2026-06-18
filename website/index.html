@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nexus — A modular, multi-model AI agent framework that orchestrates free/open-source LLMs, tool-calling, and memory. Outperform single-model tools by chaining specialized agents together.">
+  <title>Nexus — Multi-Model AI Agent Framework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">
+        <span class="brand-icon">N</span>
+        Nexus
+      </a>
+      <ul class="navbar-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#comparison">Compare</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="/docs/">Docs</a></li>
+        <li><a href="https://github.com/nexus-agent/nexus" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+      <div>
+        <a href="/docs/quickstart" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1>
+            Chain <span class="highlight">specialized agents</span><br>
+            into powerful workflows
+          </h1>
+          <p>
+            Nexus is a modular, multi-model AI agent framework that orchestrates
+            free/open-source LLMs, tool-calling, and memory — all without
+            monthly subscription costs.
+          </p>
+          <div class="hero-cta">
+            <a href="/docs/quickstart" class="btn btn-primary btn-lg">
+              Get Started →
+            </a>
+            <a href="https://github.com/nexus-agent/nexus" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+              View on GitHub
+            </a>
+          </div>
+          <div class="hero-badges">
+            <span class="hero-badge">⭐ 2.4k GitHub Stars</span>
+            <span class="hero-badge">📦 PyPI</span>
+            <span class="hero-badge">MIT License</span>
+            <span class="hero-badge">Ollama + OpenAI + Anthropic</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="code-window">
+            <div class="code-window-header">
+              <span class="code-window-dot dot-red"></span>
+              <span class="code-window-dot dot-yellow"></span>
+              <span class="code-window-dot dot-green"></span>
+              <span>quickstart.py</span>
+            </div>
+            <pre><code><span class="code-comment"># Your first Nexus agent in 3 lines</span>
+<span class="code-keyword">from</span> nexus <span class="code-keyword">import</span> <span class="code-function">BaseAgent</span>, <span class="code-function">AgentConfig</span>
+<span class="code-keyword">from</span> nexus.models <span class="code-keyword">import</span> <span class="code-function">Ollama</span>
+
+agent = <span class="code-function">BaseAgent</span>(
+    config=<span class="code-function">AgentConfig</span>(name=<span class="code-string">"helper"</span>, description=<span class="code-string">"General assistant"</span>, instructions=<span class="code-string">"You are helpful and concise."</span>),
+    llm=<span class="code-function">Ollama</span>(model=<span class="code-string">"mistral"</span>)
+)
+<span class="code-keyword">await</span> agent.<span class="code-function">run</span>(<span class="code-string">"Summarize this document"</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Features</span>
+        <h2>Built for developers who need more than a chatbot</h2>
+        <p>Nexus chains specialized agents together, so you can build complex automations without vendor lock-in or recurring fees.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon cyan">🧩</div>
+          <h3>Multi-Model Orchestration</h3>
+          <p>Chain different LLMs — Ollama, OpenAI, Anthropic — in a single workflow. Use the right model for each subtask without switching contexts.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon violet">🔧</div>
+          <h3>Tool Calling</h3>
+          <p>Agents can call functions, APIs, and run code. Give them a toolset and they'll autonomously figure out the right steps to complete a task.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon green">🧠</div>
+          <h3>Persistent Memory</h3>
+          <p>Short-term and long-term memory so your agents remember context across sessions. Perfect for ongoing research, customer support, and iterative tasks.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon amber">⚡</div>
+          <h3>No Monthly Fees</h3>
+          <p>Use free/open-source LLMs via Ollama, or bring your own API key. No per-seat pricing, no SaaS lock-in — just your own infrastructure.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon cyan">🔗</div>
+          <h3>Agent Chaining</h3>
+          <p>Route tasks through a pipeline of specialized agents. A research agent gathers data, a writer formats it, a reviewer checks quality — all autonomously.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon violet">📦</div>
+          <h3>Extensible Templates</h3>
+          <p>Drop in pre-built agent configurations for customer support, code review, data pipelines, and more. Extend them with your own custom tools.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="section" id="comparison">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Comparison</span>
+        <h2>How Nexus stacks up</h2>
+        <p>No hype — just the honest differences between Nexus and other frameworks.</p>
+      </div>
+
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Nexus</th>
+              <th>LangChain</th>
+              <th>CrewAI</th>
+              <th>AutoGPT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>Free & Open Source</td>
+              <td><span class="check">✓</span> MIT License</td>
+              <td><span class="check">✓</span> MIT</td>
+              <td><span class="check">✓</span> MIT</td>
+              <td><span class="check">✓</span> MIT</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Multi-Model Orchestration</td>
+              <td><span class="check">✓</span> First-class</td>
+              <td><span class="check">✓</span> Via integrations</td>
+              <td><span class="cross">✗</span> Single model</td>
+              <td><span class="cross">✗</span> Single model</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Local LLM Support (Ollama)</td>
+              <td><span class="check">✓</span> Built-in</td>
+              <td><span class="check">✓</span> Via package</td>
+              <td><span class="cross">✗</span> Cloud-only</td>
+              <td><span class="check">✓</span> Via plugin</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Agent Chaining</td>
+              <td><span class="check">✓</span> Native DAG</td>
+              <td><span class="check">✓</span> LCEL chains</td>
+              <td><span class="check">✓</span> Sequential</td>
+              <td><span class="check">✓</span> Loop-based</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Persistent Memory</td>
+              <td><span class="check">✓</span> Built-in</td>
+              <td><span class="check">✓</span> Add-on</td>
+              <td><span class="cross">✗</span> None</td>
+              <td><span class="cross">✗</span> None</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>No Monthly Fees</td>
+              <td><span class="check">✓</span> $0</td>
+              <td><span class="cross">✗</span> LangSmith $99+</td>
+              <td><span class="cross">✗</span> Enterprise</td>
+              <td><span class="check">✓</span> $0</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Learning Curve</td>
+              <td><span class="check">✓</span> Low (3 lines)</td>
+              <td><span class="cross">✗</span> Steep</td>
+              <td><span class="cross">✗</span> Moderate</td>
+              <td><span class="cross">✗</span> Moderate</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Setup Time</td>
+              <td><span class="check">✓</span> ~2 minutes</td>
+              <td><span class="cross">✗</span> ~15 minutes</td>
+              <td><span class="cross">✗</span> ~10 minutes</td>
+              <td><span class="cross">✗</span> ~20 minutes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start Code -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Quick Start</span>
+        <h2>Run your first agent in 2 minutes</h2>
+        <p>Install from PyPI, import, and go. No API keys needed when using local models.</p>
+      </div>
+
+      <div class="snippet-box">
+        <div class="code-window-header">
+          <span class="code-window-dot dot-red"></span>
+          <span class="code-window-dot dot-yellow"></span>
+          <span class="code-window-dot dot-green"></span>
+          <span>Terminal</span>
+        </div>
+        <pre><code><span class="code-comment"># Install Nexus</span>
+pip install nexus
+
+<span class="code-comment"># Create and run your first agent</span>
+cat > agent.py &lt;&lt; '<span class="code-function">EOF</span>'
+<span class="code-keyword">from</span> nexus <span class="code-keyword">import</span> <span class="code-function">BaseAgent</span>, <span class="code-function">AgentConfig</span>
+<span class="code-keyword">from</span> nexus.models <span class="code-keyword">import</span> <span class="code-function">Ollama</span>
+
+<span class="code-keyword">import</span> asyncio
+
+<span class="code-keyword">async def</span> <span class="code-function">main</span>():
+    agent = <span class="code-function">BaseAgent</span>(
+        config=<span class="code-function">AgentConfig</span>(name=<span class="code-string">"helper"</span>, description=<span class="code-string">"Assistant"</span>, instructions=<span class="code-string">"Be concise."</span>),
+        llm=<span class="code-function">Ollama</span>(model=<span class="code-string">"mistral"</span>)
+    )
+    result = <span class="code-keyword">await</span> agent.<span class="code-function">run</span>(<span class="code-string">"What is Nexus?"</span>)
+    print(result)
+
+asyncio.<span class="code-function">run</span>(<span class="code-function">main</span>())
+<span class="code-function">EOF</span>
+
+python agent.py</code></pre>
+      </div>
+
+      <div class="text-center mt-2">
+        <a href="/docs/" class="btn btn-primary">Read the Docs →</a>
+        <a href="GETTING_STARTED.md" class="btn btn-secondary">Download Quickstart Guide</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Pricing</span>
+        <h2>Free to build. Pay only when you need more.</h2>
+        <p>Nexus is MIT-licensed and self-hosted. Premium templates and managed hosting are optional — the framework itself is always free.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Starter</h3>
+          <div class="price">$0</div>
+          <p class="pricing-desc">The full framework, self-hosted.</p>
+          <ul class="pricing-features">
+            <li>Core agent framework</li>
+            <li>All model integrations</li>
+            <li>Tool calling & memory</li>
+            <li>Agent chaining (DAG)</li>
+            <li>Starter templates</li>
+            <li>Community support</li>
+          </ul>
+          <a href="/docs/quickstart" class="btn btn-primary">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <h3>Premium Templates</h3>
+          <div class="price">$29</div>
+          <p class="price-sub">per template, one-time</p>
+          <p class="pricing-desc">Domain-specific agent configurations ready to deploy.</p>
+          <ul class="pricing-features">
+            <li>Customer support agent</li>
+            <li>Code review pipeline</li>
+            <li>Data extraction & analysis</li>
+            <li>Research assistant</li>
+            <li>Priority GitHub issues</li>
+            <li>1 year of updates</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Coming Soon</a>
+        </div>
+
+        <div class="pricing-card">
+          <h3>Managed Hosting</h3>
+          <div class="price">$99</div>
+          <p class="price-sub">/month</p>
+          <p class="pricing-desc">We host, monitor, and maintain your agents.</p>
+          <ul class="pricing-features">
+            <li>Up to 5 agent workflows</li>
+            <li>99.9% uptime SLA</li>
+            <li>Managed infrastructure</li>
+            <li>Monitoring & alerts</li>
+            <li>Priority support</li>
+            <li>Custom integrations</li>
+          </ul>
+          <a href="#" class="btn btn-secondary">Coming Soon</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/docs/">Docs</a></li>
+        <li><a href="https://github.com/nexus-agent/nexus">GitHub</a></li>
+        <li><a href="https://pypi.org/project/nexus-agent/">PyPI</a></li>
+      </ul>
+      <p>Nexus — MIT License. Built for developers who build.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

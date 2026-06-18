@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: nexus-agent
+Version: 0.1.0
+Summary: Modular multi-agent orchestration framework
+Author: NexusAgent Team
+Requires-Dist: pydantic>=2.0.0
+Requires-Dist: openai>=1.0.0
+Requires-Dist: anthropic>=0.3.0
+Requires-Dist: httpx>=0.24.0
+Requires-Dist: click>=8.1.0
+Requires-Dist: pyyaml>=6.0.0
+Requires-Dist: rich>=13.0.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: beautifulsoup4>=4.12.0
+Requires-Dist: duckduckgo-search>=5.0.0

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference — Nexus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .docs-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; padding-top: 6rem; min-height: 100vh; }
+    .docs-sidebar { position: sticky; top: 80px; align-self: start; padding: 1.5rem 0; }
+    .docs-sidebar h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-dim); margin-bottom: 0.75rem; padding-left: 1rem; }
+    .docs-sidebar ul { list-style: none; margin-bottom: 1.5rem; }
+    .docs-sidebar a { display: block; padding: 0.4rem 1rem; color: var(--color-text-muted); font-size: 0.875rem; border-radius: var(--radius-sm); transition: all 0.15s; }
+    .docs-sidebar a:hover, .docs-sidebar a.active { color: var(--color-primary-light); background: rgba(6, 182, 212, 0.06); }
+    .docs-content { max-width: 750px; padding-bottom: 4rem; }
+    .docs-content h1 { font-size: 2.25rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    .docs-content h2 { font-size: 1.5rem; font-weight: 600; margin-top: 2.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-border); }
+    .docs-content h3 { font-size: 1.15rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+    .docs-content p, .docs-content li { color: var(--color-text-muted); line-height: 1.75; }
+    .docs-content code { font-family: var(--font-mono); font-size: 0.85em; background: var(--color-bg-card); padding: 0.15em 0.4em; border-radius: 4px; color: var(--color-primary-light); }
+    .docs-content pre { background: #0d1117; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.25rem; overflow-x: auto; margin: 1.5rem 0; }
+    .docs-content pre code { background: none; padding: 0; color: #e6edf3; font-size: 0.85rem; line-height: 1.6; }
+    .docs-content ul { padding-left: 1.5rem; margin: 1rem 0; }
+    .docs-content ul li { margin-bottom: 0.5rem; }
+    .docs-breadcrumb { font-size: 0.85rem; color: var(--color-text-dim); margin-bottom: 1.5rem; }
+    .docs-breadcrumb a { color: var(--color-text-muted); }
+    .docs-nav-links { display: flex; justify-content: space-between; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); }
+    .docs-nav-links a { font-weight: 500; }
+    @media (max-width: 768px) { .docs-layout { grid-template-columns: 1fr; } .docs-sidebar { display: none; } }
+    .api-item { margin: 2rem 0; padding: 1.5rem; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+    .api-item h3 { margin-top: 0; display: flex; align-items: center; gap: 0.5rem; }
+    .api-signature { font-family: var(--font-mono); font-size: 0.85rem; color: var(--color-primary-light); background: rgba(6,182,212,0.06); padding: 0.75rem 1rem; border-radius: var(--radius-sm); margin: 0.75rem 0; overflow-x: auto; }
+    .api-param { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 1rem; margin: 0.75rem 0; font-size: 0.9rem; }
+    .api-param-name { font-family: var(--font-mono); color: var(--color-text); white-space: nowrap; }
+    .api-param-desc { color: var(--color-text-muted); }
+    .api-param-type { color: var(--color-text-dim); font-size: 0.8rem; }
+    .tag-wip { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; background: rgba(245,158,11,0.15); color: var(--color-warning); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand">
+        <span class="brand-icon">N</span>
+        Nexus
+      </a>
+      <ul class="navbar-links">
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/docs/">Docs</a></li>
+        <li><a href="https://github.com/nexus-agent/nexus">GitHub</a></li>
+      </ul>
+      <div>
+        <a href="/docs/quickstart" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container docs-layout">
+    <aside class="docs-sidebar">
+      <h3>Getting Started</h3>
+      <ul>
+        <li><a href="/docs/">Overview</a></li>
+        <li><a href="/docs/installation">Installation</a></li>
+        <li><a href="/docs/quickstart">Quickstart</a></li>
+      </ul>
+      <h3>Core Concepts</h3>
+      <ul>
+        <li><a href="/docs/core-concepts">Agents · Tools · Memory · Models</a></li>
+      </ul>
+      <h3>Reference</h3>
+      <ul>
+        <li><a href="/docs/api-reference" class="active">API Reference</a></li>
+        <li><a href="/docs/examples">Examples</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="docs-breadcrumb"><a href="/">Home</a> / <a href="/docs/">Docs</a> / API Reference</div>
+
+      <h1>API Reference <span class="tag-wip">Stubs — WIP</span></h1>
+      <p>This page documents the public API of Nexus. <em>This is a stub — the full reference will be generated from the codebase once the architecture is finalized.</em></p>
+
+      <h2>nexus.core.agent</h2>
+      <p>The primary class for creating AI agents.</p>
+
+      <div class="api-item">
+        <h3><code>AgentConfig</code></h3>
+        <div class="api-signature">AgentConfig(name, description, instructions)</div>
+        <div class="api-param">
+          <span class="api-param-name">name</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — A short identifier for the agent.</span>
+          <span class="api-param-name">description</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — What the agent does (used for routing).</span>
+          <span class="api-param-name">instructions</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — System-level instructions defining the agent's behavior.</span>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <h3><code>BaseAgent.__init__()</code></h3>
+        <div class="api-signature">BaseAgent(config, llm, memory=None, tools=None)</div>
+        <div class="api-param">
+          <span class="api-param-name">config</span>
+          <span class="api-param-desc"><span class="api-param-type">AgentConfig</span> — Configuration with name, description, and instructions.</span>
+          <span class="api-param-name">llm</span>
+          <span class="api-param-desc"><span class="api-param-type">BaseLLM</span> — A model instance (Ollama, OpenAI, Anthropic, etc.).</span>
+          <span class="api-param-name">memory</span>
+          <span class="api-param-desc"><span class="api-param-type">BaseMemory | None</span> — Optional memory provider for context retention.</span>
+          <span class="api-param-name">tools</span>
+          <span class="api-param-desc"><span class="api-param-type">list[BaseTool] | None</span> — List of tool instances the agent can use.</span>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <h3><code>BaseAgent.run()</code></h3>
+        <div class="api-signature">async run(input_text, max_iterations=10) -> str</div>
+        <div class="api-param">
+          <span class="api-param-name">input_text</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — The user message or task description.</span>
+          <span class="api-param-name">max_iterations</span>
+          <span class="api-param-desc"><span class="api-param-type">int</span> — Maximum think-act cycles before returning (default: 10).</span>
+        </div>
+        <p><strong>Returns:</strong> The agent's final response as a string.</p>
+        <p><strong>Note:</strong> This method is async — use <code>await agent.run(...)</code>.</p>
+      </div>
+
+      <h2>nexus.models</h2>
+      <p>Model implementations that implement the <code>BaseLLM</code> interface.</p>
+
+      <div class="api-item">
+        <h3><code>Ollama</code></h3>
+        <div class="api-signature">Ollama(model="mistral", host="http://localhost:11434")</div>
+        <div class="api-param">
+          <span class="api-param-name">model</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — Model name (e.g., "mistral", "llama3", "phi3").</span>
+          <span class="api-param-name">host</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — Ollama server URL (default: <code>http://localhost:11434</code>).</span>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <h3><code>OpenAI</code></h3>
+        <div class="api-signature">OpenAI(model="gpt-4", api_key=None, base_url=None)</div>
+        <div class="api-param">
+          <span class="api-param-name">model</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — Model name (e.g., "gpt-4", "gpt-4o", "gpt-3.5-turbo").</span>
+          <span class="api-param-name">api_key</span>
+          <span class="api-param-desc"><span class="api-param-type">str | None</span> — Falls back to <code>OPENAI_API_KEY</code> env var.</span>
+          <span class="api-param-name">base_url</span>
+          <span class="api-param-desc"><span class="api-param-type">str | None</span> — Custom endpoint (for vLLM, LM Studio, Groq, etc.).</span>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <h3><code>Anthropic</code></h3>
+        <div class="api-signature">Anthropic(model="claude-3-opus", api_key=None)</div>
+        <div class="api-param">
+          <span class="api-param-name">model</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — Model name (e.g., "claude-3-opus", "claude-3-sonnet", "claude-3-haiku").</span>
+          <span class="api-param-name">api_key</span>
+          <span class="api-param-desc"><span class="api-param-type">str | None</span> — Falls back to <code>ANTHROPIC_API_KEY</code> env var.</span>
+        </div>
+      </div>
+
+      <h2>nexus.tools</h2>
+      <p>Tools extend <code>BaseTool</code> and provide agents with external capabilities.</p>
+
+      <div class="api-item">
+        <h3><code>BaseTool</code></h3>
+        <div class="api-signature">BaseTool (abstract class)</div>
+        <p>Subclasses must define:</p>
+        <div class="api-param">
+          <span class="api-param-name">metadata</span>
+          <span class="api-param-desc"><span class="api-param-type">@property -> ToolMetadata</span> — Name, description, and parameter schema.</span>
+          <span class="api-param-name">execute</span>
+          <span class="api-param-desc"><span class="api-param-type">async def execute(**kwargs) -> Any</span> — The tool's logic.</span>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <h3><code>ToolMetadata</code></h3>
+        <div class="api-signature">ToolMetadata(name, description, parameters)</div>
+        <div class="api-param">
+          <span class="api-param-name">name</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — Tool name (used by the LLM to invoke it).</span>
+          <span class="api-param-name">description</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — Describes what the tool does.</span>
+          <span class="api-param-name">parameters</span>
+          <span class="api-param-desc"><span class="api-param-type">dict</span> — JSON Schema for the tool's parameters.</span>
+        </div>
+      </div>
+
+      <p><strong>Built-in tools:</strong> <code>WebFetch</code>, <code>Search</code>, <code>PythonExec</code>, <code>BashExec</code>, <code>FileRead</code>, <code>FileWrite</code>.</p>
+
+      <h2>nexus.memory</h2>
+
+      <div class="api-item">
+        <h3><code>BaseMemory</code></h3>
+        <div class="api-signature">BaseMemory (abstract class)</div>
+        <p>Interface with <code>async add(message)</code> and <code>async get_all() -> list[Message]</code>.</p>
+      </div>
+
+      <div class="api-item">
+        <h3><code>PersistentMemory</code></h3>
+        <div class="api-signature">PersistentMemory(path="./nexus_memory.json")</div>
+        <div class="api-param">
+          <span class="api-param-name">path</span>
+          <span class="api-param-desc"><span class="api-param-type">str</span> — File path for the persistent memory store (JSON format).</span>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <h3><code>ConversationBufferMemory</code></h3>
+        <div class="api-signature">ConversationBufferMemory(max_size=100)</div>
+        <p>In-memory short-term context buffer.</p>
+      </div>
+
+      <h2>nexus.orchestration.patterns</h2>
+      <p>Patterns for combining multiple agents into workflows.</p>
+
+      <div class="api-item">
+        <h3><code>Sequential</code></h3>
+        <div class="api-signature">Sequential(agents)</div>
+        <div class="api-param">
+          <span class="api-param-name">agents</span>
+          <span class="api-param-desc"><span class="api-param-type">list[BaseAgent]</span> — Ordered list of agents to execute sequentially. Each receives the previous agent's output.</span>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <h3><code>Parallel</code></h3>
+        <div class="api-signature">Parallel(agents)</div>
+        <p>Execute multiple agents concurrently for independent sub-tasks.</p>
+      </div>
+
+      <div class="api-item">
+        <h3><code>Conditional</code></h3>
+        <div class="api-signature">Conditional(agents, router_fn)</div>
+        <p>Route tasks to different agents based on a routing function.</p>
+      </div>
+
+      <hr>
+      <p><em>This API reference is a work-in-progress stub. Full auto-generated documentation will be available once the framework's architecture stabilizes.</em></p>
+
+      <div class="docs-nav-links">
+        <a href="/docs/core-concepts">← Core Concepts</a>
+        <a href="/docs/examples">Examples →</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Nexus — MIT License.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
